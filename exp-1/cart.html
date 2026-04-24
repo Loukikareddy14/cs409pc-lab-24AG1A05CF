@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="center">Your Cart</h2>
+
+<div id="cartData"></div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let output = "<table><tr><th>Name</th><th>Price</th><th>Qty</th><th>Total</th></tr>";
+
+let grandTotal = 0;
+
+cart.forEach(item => {
+    let total = item.price * item.qty;
+    grandTotal += total;
+
+    output += `<tr>
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+        <td>${item.qty}</td>
+        <td>${total}</td>
+    </tr>`;
+});
+
+output += "</table>";
+output += "<h3>Grand Total: ₹" + grandTotal + "</h3>";
+
+document.getElementById("cartData").innerHTML = output;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>MyShop</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Welcome to MyShop</h1>
+    <button class="btn" onclick="startShopping()">Shop Now</button>
+</div>
+
+<script>
+function startShopping(){
+    let name = prompt("Enter your name:");
+    if(name){
+        alert("Welcome " + name + "!");
+        window.location.href = "catalog.html";
+    }
+}
+</script>
+
+</body>
+</html>
